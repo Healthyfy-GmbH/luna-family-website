@@ -113,8 +113,11 @@ function paint(lx, ly) {
   const [, a, b, c, d, bub, , gold, night] = S, px = lx / W * 96, py = ly / H * 64, g = sky.createRadialGradient(px, py, 0, px, py, mobile ? 62 : 58);
   g.addColorStop(0, rgb(a)); g.addColorStop(mobile ? .42 : .4, rgb(b)); g.addColorStop(1, rgb(c)); sky.fillStyle = g; sky.fillRect(0, 0, 96, 64);
   const st = root.style; st.setProperty('--bub', rgb(bub)); st.setProperty('--edge', rgb(c)); st.setProperty('--gold', gold.toFixed(3)); st.setProperty('--night', night.toFixed(3));
-  const ec = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); if (ec != edgeC) { edgeC = ec; tc && tc.setAttribute('content', ec); }
-  const bg = scrollY + H > footTop ? '#04140f' : ec; if (bg != pageC) st.backgroundColor = pageC = bg;
+  const ec = '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  /* the browser UI colour follows the page, so no lighter band shows under the footer on a phone (Chris 26.12) */
+  const bg = scrollY + H > footTop ? '#04140f' : ec;
+  if (bg != edgeC) { edgeC = bg; tc && tc.setAttribute('content', bg); }
+  if (bg != pageC) st.backgroundColor = pageC = bg;
   lns.forEach(e => e.style.opacity = night); $('rg').style.opacity = gold; $('rm').style.opacity = night; $('cheek').style.opacity = .15 + gold * .5;
   const lc = rgb(mixA([212, 210, 255], [157, 164, 245], night)); lids.forEach(e => e.setAttribute('fill', lc));
   const m = Math.round(hour * 60) % 1440; $('clk').textContent = String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');

@@ -43,5 +43,9 @@
     <nav class="f-lang" aria-label="Language"><a href="../../impressum/" lang="de">Deutsch</a><a href="../impressum/" lang="en" aria-current="true">English</a></nav>
   </div>
 </footer>
+<script>/* browser UI colour follows the footer at the end of the page (Chris 26.12) */
+(function(){var m=document.querySelector('meta[name="theme-color"]'),f=document.querySelector("footer"),c="";
+function u(){var b=f.getBoundingClientRect().top<innerHeight?"#04140f":"#0b2e1d";if(b!==c){c=b;m.setAttribute("content",b)}}
+addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
 </body>
 </html>
