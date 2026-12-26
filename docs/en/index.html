@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luna Family, a day with Luna</title>
+<meta name="description" content="Luna Family is the app for children aged 9 to 12 and their parents. Spend a day with Luna in the jungle.">
+<meta name="theme-color" content="#0b2e1d">
+<link rel="icon" href="../assets/img/luna-icon.webp" type="image/webp">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-400800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/foot.css">
+<link rel="alternate" hreflang="de" href="https://luna.family/">
+<link rel="alternate" hreflang="en" href="https://luna.family/en/">
+</head>
+<body>
+<!-- WORDING. Every visible line carries data-part and data-role and stands here once.
+     Roles: luna = spoken by Luna, text = calm voice, button, label, link.
+     The jokes stand in 1 list at the top of assets/luna.js. -->
+
+<!-- the stage, fixed behind the page -->
+<div class="stage" aria-hidden="true">
+  <canvas id="sky" width="96" height="64"></canvas>
+  <canvas id="stars"></canvas>
+  <div class="leaf top tc" data-leaf="top"></div>
+  <div class="disc" id="sun"></div>
+  <div class="disc" id="moon"><svg viewBox="0 0 84 84"><path d="M54 5A38 38 0 1 0 79 56 32 32 0 0 1 54 5Z" fill="#fff3c4"/><g fill="#ecd999"><circle cx="22" cy="38" r="5"/><circle cx="34" cy="61" r="6.5"/><circle cx="31" cy="23" r="3"/></g></svg></div>
+  <div id="rays"></div>
+  <div id="drift"></div>
+  <div class="leaf top tl" data-leaf="top"></div>
+  <div class="leaf top tr" data-leaf="top"></div>
+  <div class="leaf side bl" data-leaf="side"></div>
+  <div class="leaf side br" data-leaf="side"></div>
+</div>
+
+<button id="luna" type="button" data-part="figur" data-role="label" aria-label="Luna, tap her and she laughs"></button>
+
+<header class="bar">
+  <a class="brand" href="#start"><img src="../assets/img/luna-icon.webp" alt="" width="44" height="40"><span data-part="leiste" data-role="label">Luna Family</span></a>
+  <div class="bar-r"><nav class="lang" aria-label="Language"><a href="../" lang="de">DE</a><a href="" lang="en" aria-current="true">EN</a></nav><div class="stores small" data-stores="1"></div></div>
+</header>
+
+<main>
+<section class="hero" id="start" data-perch>
+  <div class="spot" data-spot></div>
+  <h1>
+    <span class="greet" data-part="start" data-role="luna" data-when="morgen">Good morning!</span>
+    <span class="greet" data-part="start" data-role="luna" data-when="tag">Hey, you!</span>
+    <span class="greet" data-part="start" data-role="luna" data-when="abend">Good evening!</span>
+    <span class="greet" data-part="start" data-role="luna" data-when="nacht">Still awake?</span>
+    <span data-part="start" data-role="luna">I'm Luna.</span>
+  </h1>
+  <p class="lead" data-part="start" data-role="text">The app for children aged 9 to 12 and their parents. Your child talks to Luna about their day, and so can you.</p>
+  <div class="stores" id="stores">
+    <a class="store" data-store="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-4.500 5 5 5-5M4 20h16"/></svg><span><small class="soon" data-part="store" data-role="label">Coming soon</small><small class="now" data-part="store" data-role="label">Download on the</small><b data-part="store" data-role="button">App Store</b></span></a>
+    <a class="store" data-store="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17L20 12Z"/></svg><span><small class="soon" data-part="store" data-role="label">Coming soon</small><small class="now" data-part="store" data-role="label">Get it on</small><b data-part="store" data-role="button">Google Play</b></span></a>
+  </div>
+</section>
+
+<section class="scene" id="tueren" data-perch data-time="7">
+  <div class="words">
+    <h2 class="bubble"><span data-part="tueren" data-role="luna">One app, 2 doors.</span></h2>
+    <p data-part="tueren" data-role="text">The first time you open it, Luna asks who you are. Your child and you each get a Luna of your own.</p>
+    <div class="legend"><div class="who kid" data-part="tueren" data-role="label">For your child</div><div class="who you" data-part="tueren" data-role="label">For you</div></div>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot data-front style="--tilt:3deg;--cx:50%;--chin:28.600%;--lw:80%"><img loading="lazy" src="../assets/img/screen-doors.webp" width="760" height="1539" alt="App start screen, shown in German. Luna asks who you are, and below are the 2 choices, I want to get to know Luna and I accompany my child."></figure>
+  </div>
+</section>
+
+<section class="scene flip" id="morgen" data-perch data-time="7.6">
+  <div class="words">
+    <div class="who kid" data-part="morgen" data-role="label">For your child</div>
+    <h2 class="bubble"><span data-part="morgen" data-role="luna">I'm up already! Who's stretching with me?</span></h2>
+    <p data-part="morgen" data-role="text">Before the school bag goes on, your child does 1 Mini, a small exercise that takes a few minutes. Tick it off, and the streak grows.</p>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot style="--tilt:-3deg;--cx:50%;--chin:9%;--lw:74%"><img loading="lazy" src="../assets/img/screen-plan.webp" width="760" height="1539" alt="App screen with the morning plan, shown in German. It shows the streak and 4 Minis to tick off."><img class="cut" loading="lazy" src="../assets/img/cut-video.webp" width="720" height="362" alt="Detail from the app, shown in German, the video of the Mini called Blitz-Pause. A man does a squat in a gym."></figure>
+  </div>
+</section>
+
+<section class="scene" id="nachmittag" data-perch data-time="14.8">
+  <div class="words">
+    <div class="who kid" data-part="nachmittag" data-role="label">For your child</div>
+    <h2 class="bubble"><span data-part="nachmittag" data-role="luna">How was your day? “Fine” doesn't count!</span></h2>
+    <p data-part="nachmittag" data-role="text">Your child taps a question or writes and talks freely. Luna answers with an idea, a short video or a quiz.</p>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot data-front style="--tilt:3deg;--cx:50%;--chin:31.700%;--lw:80%"><img loading="lazy" src="../assets/img/screen-chat.webp" width="760" height="1524" alt="App screen with a conversation, shown in German. Luna answers a question about the phone and shows 3 matching videos."><img class="cut" loading="lazy" src="../assets/img/cut-ask.webp" width="640" height="732" alt="Detail from the app, shown in German, with the title ask Luna and 3 ready questions, I have eaten little today, I want to rest and I need an active break."></figure>
+  </div>
+</section>
+
+<section class="scene flip" id="freunde" data-perch data-time="16.2">
+  <div class="words">
+    <div class="who kid" data-part="freunde" data-role="label">For your child</div>
+    <h2 class="bubble"><span data-part="freunde" data-role="luna">It's more fun together.</span></h2>
+    <p data-part="freunde" data-role="text">Your child links up with their friends and collects diamonds for completed Minis. The ranking shows where they stand among their friends.</p>
+    <p data-part="freunde" data-role="text">The children do not write messages to each other.</p>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot style="--tilt:-3deg;--cx:50%;--chin:9%;--lw:74%"><img loading="lazy" src="../assets/img/screen-ranking.webp" width="760" height="1539" alt="App screen with the ranking among friends, shown in German. It says place 3 of 7 at the top, with 5 names and their points below."><img class="cut" loading="lazy" src="../assets/img/cut-friends.webp" width="640" height="409" alt="Detail from the app, shown in German, with the list your friends and 3 names."></figure>
+  </div>
+</section>
+
+<section class="scene" id="challenges" data-perch data-time="17.4">
+  <div class="words">
+    <div class="who kid" data-part="challenges" data-role="label">For your child</div>
+    <h2 class="bubble"><span data-part="challenges" data-role="luna">Challenge accepted!</span></h2>
+    <p data-part="challenges" data-role="text">Your child joins a challenge and sees how many are already taking part. Then there are goals that everyone works on together.</p>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot style="--tilt:3deg;--cx:50%;--chin:9%;--lw:74%"><img loading="lazy" src="../assets/img/screen-challenges.webp" width="760" height="1539" alt="App screen with the challenges, shown in German. The sleep champion challenge says 11 have joined, and the shared goals begin below."><img class="cut" loading="lazy" src="../assets/img/cut-progress.webp" width="640" height="380" alt="Detail from the app, shown in German, with the progress in a challenge, 7 collected, progress 7 of 14 and a booster."></figure>
+  </div>
+</section>
+
+<section class="scene flip" id="eltern" data-perch data-time="19.5">
+  <div class="words">
+    <div class="who you" data-part="eltern" data-role="label">For you</div>
+    <h2 class="bubble"><span data-part="eltern" data-role="luna">And now to you. How was your day?</span></h2>
+    <p data-part="eltern" data-role="text">Your own Luna answers your questions. In the academy, short videos show you how health works in a family.</p>
+    <p data-part="eltern" data-role="text">If your child agrees, you link your accounts. Then you see what they achieved, but not what they write to Luna in detail.</p>
+  </div>
+  <div class="phones">
+    <figure class="phone" data-spot style="--tilt:-3deg;--cx:50%;--chin:9%;--lw:74%"><img loading="lazy" src="../assets/img/screen-academy.webp" width="760" height="1539" alt="App screen of the academy for parents, shown in German, with short videos, for example on a power breakfast and on reading food labels."><img class="cut" loading="lazy" src="../assets/img/cut-hello.webp" width="640" height="268" alt="Detail from the app, shown in German. Luna writes that she helps with questions about parenting, health and everyday life."></figure>
+  </div>
+</section>
+
+<section class="night" id="nacht" data-perch data-time="22.2">
+  <div class="hold">
+    <div class="spot" data-spot></div>
+    <p class="tired" data-part="nacht" data-role="luna">I'm tired. Tell the rest to Mum or Dad.</p>
+    <h2 class="huge" data-part="nacht" data-role="luna">Sleep well, see you tomorrow!</h2>
+    <p class="lead" data-part="nacht" data-role="text">Your child is in bed and still wants to tell you something. This moment belongs to the two of you.</p>
+  </div>
+</section>
+
+<section class="trust" id="verlass" data-perch data-time="24.500">
+  <div class="spot" data-spot></div>
+  <h2 data-part="verlass" data-role="text">What you can count on</h2>
+  <p class="tlead" data-part="verlass" data-role="text">Luna is meant to be a safe place for your child. That is what we stand for at Healthyfy, in everything we do.</p>
+  <div class="tgs">
+    <div class="tg">
+      <h3 data-part="verlass" data-role="text">A safe place for your child</h3>
+      <ul>
+        <li data-part="verlass" data-role="text">Before your child talks to Luna, you say yes. Nothing starts without you.</li>
+        <li data-part="verlass" data-role="text">You see what your child achieved. What they write to Luna in detail, you do not see.</li>
+        <li data-part="verlass" data-role="text">Children cannot send each other messages. That leaves no room for bullying or for messages from strangers.</li>
+        <li data-part="verlass" data-role="text">Nobody gets to know where your child is.</li>
+      </ul>
+      <a class="tmore" href="https://www.healthyfy.io/en/uber-uns/">The people behind Luna</a>
+    </div>
+    <div class="tg">
+      <h3 data-part="verlass" data-role="text">Made by experts</h3>
+      <ul>
+        <li data-part="verlass" data-role="text">Healthyfy is behind Luna. We want every child to grow up strong, healthy and full of courage.</li>
+        <li data-part="verlass" data-role="text">What Luna gives your child comes from experts in movement, nutrition, mental health and media.</li>
+        <li data-part="verlass" data-role="text">An independent advisory board keeps a close eye on us. For them, what is good for children comes first.</li>
+        <li data-part="verlass" data-role="text">Luna is an AI and says so. She does not replace a visit to the doctor.</li>
+      </ul>
+      <a class="tmore" href="https://www.healthyfy.io/en/wissenschaft-wirksamkeit/">The science behind Luna</a>
+    </div>
+    <div class="tg">
+      <h3 data-part="verlass" data-role="text">Your data stays yours</h3>
+      <ul>
+        <li data-part="verlass" data-role="text">Your child does not need a real name with Luna.</li>
+        <li data-part="verlass" data-role="text">We want to understand what is good for children. Not who your child is. So we only analyse data without names.</li>
+        <li data-part="verlass" data-role="text">We do not sell data. Ever. Luna is free and shows no advertising.</li>
+        <li data-part="verlass" data-role="text">Everything is kept well protected on servers in the European Union.</li>
+      </ul>
+      <a class="tmore" href="https://www.healthyfy.io/en/">What Healthyfy stands for</a>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="los" data-perch data-time="30.500">
+  <div class="spot" data-spot></div>
+  <h2 class="huge" data-part="schluss" data-role="luna">Here I am again. Are you coming?</h2>
+  <p class="lead"><span class="soon" data-part="schluss" data-role="text">Luna Family is coming soon to the App Store and Google Play.</span><span class="now" data-part="schluss" data-role="text">Your first day with Luna starts here.</span></p>
+  <div class="stores large" data-stores="1"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="f-in">
+    <a class="f-hf" href="https://www.healthyfy.io/en/" aria-label="Healthyfy, to the Healthyfy website"><img src="../assets/img/healthyfy.svg" alt="Healthyfy" width="179" height="48"></a>
+    <nav class="f-nav" aria-label="Legal">
+      <a href="datenschutz/" data-part="fuss" data-role="link">Privacy</a>
+      <a href="nutzungsbedingungen/" data-part="fuss" data-role="link">Terms of use</a>
+      <a href="impressum/" data-part="fuss" data-role="link">Legal notice</a>
+    </nav>
+  </div>
+  <div class="f-base">
+    <span>© 2026 Healthyfy GmbH</span>
+    <nav class="f-lang" aria-label="Language"><a href="../" lang="de">Deutsch</a><a href="" lang="en" aria-current="true">English</a></nav>
+  </div>
+</footer>
+
+<div class="clock" id="clock"><b id="clk" aria-hidden="true">12:00</b><input type="range" id="t" tabindex="-1" aria-hidden="true" min="300" max="1739" value="720" data-part="uhr" data-role="label" aria-label="Set the time of day"></div>
+<script src="../assets/luna.js"></script>
+</body>
+</html>

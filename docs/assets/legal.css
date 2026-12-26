@@ -1,0 +1,68 @@
+/* head 26.12: privacy, terms and Impressum in the Luna look. Night jungle around, a bright sheet to read on. */
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/Poppins-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/Poppins-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:400 800;src:url(fonts/BricolageGrotesque-400800.woff2) format("woff2");font-display:swap}
+:root{--ink:#052517;--lilac:#a99bff;--mint:#44db9a;--paper:#fdf9ec;--soft:#3d5a4c;--line:#d9e4d4}
+*{box-sizing:border-box;min-width:0}
+html{background:#0a1f3a;scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:400 17px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(#0c2452 0,#0b2e3a 520px,#0b2e1d 1100px)}
+a{color:inherit}
+:focus-visible{outline:4px solid #ffd95e;outline-offset:4px;border-radius:12px}
+
+.canopy{position:absolute;inset:0 0 auto;height:520px;overflow:hidden;pointer-events:none;z-index:0}
+.canopy::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,#0000 51%),radial-gradient(1.5px 1.5px at 31% 48%,#fffc 50%,#0000 51%),radial-gradient(2px 2px at 46% 14%,#fff 50%,#0000 51%),radial-gradient(1.5px 1.5px at 58% 36%,#fffb 50%,#0000 51%),radial-gradient(2px 2px at 71% 20%,#fff 50%,#0000 51%),radial-gradient(1.5px 1.5px at 83% 52%,#fffc 50%,#0000 51%),radial-gradient(1.5px 1.5px at 23% 68%,#fff9 50%,#0000 51%),radial-gradient(1.5px 1.5px at 66% 70%,#fff9 50%,#0000 51%)}
+.canopy img{position:absolute;top:-28px;width:clamp(230px,34vw,560px);height:auto}
+.canopy .l{left:-6vw}.canopy .r{right:-6vw;transform:scaleX(-1)}
+
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,3vw,40px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 24px Bricolage,Poppins,sans-serif;letter-spacing:-.03em;text-decoration:none;text-shadow:0 2px 14px #0006}
+.back{font:800 16px Bricolage,Poppins,sans-serif;letter-spacing:-.01em;color:var(--ink);background:var(--mint);border:3px solid var(--ink);box-shadow:3px 4px 0 var(--ink);border-radius:20px;padding:7px 16px 8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.back:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+
+main{position:relative;z-index:1;max-width:60rem;margin:auto;padding:0 clamp(16px,4vw,40px) clamp(70px,10vw,130px)}
+.l-top{padding:clamp(56px,11vw,130px) 0 clamp(34px,5vw,60px);text-align:center}
+.kick{margin:0 0 14px;font:600 14px Poppins;letter-spacing:.14em;text-transform:uppercase;color:#cfd8ff}
+h1{margin:0;font:800 clamp(19px,5.3vw,56px)/1 Bricolage,Poppins,sans-serif;letter-spacing:-.04em;white-space:nowrap;text-shadow:0 .03em .3em #0008}
+.sub{margin:18px 0 0;font-size:clamp(18px,1.9vw,23px);font-weight:500}
+.meta{display:inline-block;margin:20px 0 0;padding:6px 16px;border-radius:16px;background:#ffffff1c;font-size:14px;color:#e6ecff}
+
+.sheet{position:relative;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:10px 12px 0 #03170f;border-radius:14px 48px 48px;padding:clamp(26px,5vw,64px) clamp(20px,5.5vw,72px) clamp(30px,5vw,64px)}
+.peek{position:absolute;right:clamp(18px,5vw,56px);top:0;width:clamp(84px,11vw,120px);height:auto;transform:translateY(-78%) rotate(6deg);pointer-events:none}
+.sheet h2{font:800 clamp(23px,2.6vw,30px)/1.15 Bricolage,Poppins,sans-serif;letter-spacing:-.025em;margin:2.4em 0 .7em;padding-top:1.3em;border-top:2px solid var(--line);hyphens:auto;text-wrap:balance}
+.sheet>h2:first-of-type,.sheet>div>h2:first-of-type{}
+.sheet h3{font:600 18px/1.35 Poppins;margin:1.6em 0 .35em}
+.sheet p{margin:0 0 1em}
+.sheet ul,.sheet ol{margin:0 0 1em;padding-left:1.35em}
+.sheet li{margin-bottom:.5em}
+.sheet li::marker{color:#0f8a52}
+.sheet a{color:#0b6b41;font-weight:500;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sheet a:hover{color:#043f25}
+.sheet .lead{font-weight:600}
+.sheet .center{text-align:center;color:var(--soft)}
+.sheet .addr{padding:14px 20px;border-left:5px solid var(--mint);background:#eef6e6;border-radius:4px 18px 18px 4px}
+.notice{background:#ebe7ff;border:3px solid var(--ink);border-radius:10px 28px 28px;padding:20px 24px 8px;margin:0 0 30px}
+.notice h2{margin:0 0 .5em;padding:0;border:0;font-size:21px}
+.notice.pending{background:#fff1bf}
+.toc{background:#e4f6ea;border:3px solid var(--ink);border-radius:28px 10px 28px 28px;padding:20px 24px 10px;margin:30px 0 0}
+.toc h2{margin:0 0 .5em;padding:0;border:0;font-size:21px}
+.toc ol{margin:0 0 .6em;padding-left:1.5em}
+.toc li{margin-bottom:.25em}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{text-decoration:underline}
+.num{display:flex;gap:.75rem;margin-bottom:.4rem}
+.num .n{flex:0 0 2.6rem;color:#0f8a52;font-weight:600;font-variant-numeric:tabular-nums}
+.num>div{flex:1}
+/* the Impressum starts with a headline, no line above the first one */
+.sheet>h2:first-child,.sheet>.peek+h2{margin-top:0;padding-top:0;border-top:0}
+
+@media(max-width:560px){
+ body{font-size:16px}
+ .brand{font-size:20px}.brand img{width:36px;height:auto}
+ .back{font-size:14px;padding:6px 12px 7px}
+ .sheet{border-radius:10px 30px 30px;box-shadow:6px 8px 0 #03170f}
+ .num{gap:.4rem}.num .n{flex-basis:2.2rem}
+ .canopy img{top:-10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:#fff;color:#000}.canopy,.bar,.foot,.peek,.toc{display:none}.sheet{border:0;box-shadow:none;padding:0}.l-top{padding:0 0 20px;text-align:left}h1{font-size:28pt;text-shadow:none}.meta{background:none;color:#333;padding:0}.kick{color:#333}}

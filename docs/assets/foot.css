@@ -1,0 +1,85 @@
+/* head 26.12: footer in the Healthyfy brand font with the Healthyfy logo, language switch in the top bar */
+footer.foot{position:relative;z-index:4;display:block;background:#04140f;color:#fff;border-top:4px solid #052517;border-radius:44px 44px 0 0;padding:clamp(34px,5vw,56px) clamp(22px,5vw,72px) 92px;font:500 16px/1.5 Poppins,system-ui,sans-serif}
+.foot a{color:inherit;text-decoration:none}
+.f-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px 40px}
+.f-luna{display:inline-flex;align-items:center;gap:12px;justify-self:start;font:800 28px Bricolage,Poppins,sans-serif;letter-spacing:-.03em}
+.f-luna img{width:52px;height:auto}
+.f-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 12px}
+.f-nav a{font-weight:600;font-size:16px;padding:9px 20px 10px;border:2px solid #ffffff3d;border-radius:8px 22px 22px;transition:background .15s,color .15s,border-color .15s}
+.f-nav a:hover,.f-nav a:focus-visible{background:#44db9a;border-color:#44db9a;color:#052517}
+.f-hf{justify-self:start;display:block;padding:6px 0;opacity:.95}
+.f-hf img{display:block;width:190px;height:auto}
+.f-hf:hover{opacity:1}
+.f-base{max-width:1240px;margin:clamp(28px,4vw,44px) auto 0;padding-top:20px;border-top:1px solid #ffffff24;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:14px;font-weight:400;color:#ffffffb8}
+.f-lang{display:flex;gap:4px}
+.f-lang a{padding:5px 12px;border-radius:14px}
+.f-lang a[aria-current]{background:#ffffff1f;color:#fff;font-weight:600}
+.f-lang a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* language switch in the top bar */
+.bar-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;padding:3px;border-radius:18px;background:#03231bcc;border:1px solid #ffffff38;font:600 13px/1 Poppins,system-ui,sans-serif}
+.lang a{padding:7px 10px;border-radius:14px;color:#ffffffc7;text-decoration:none}
+.lang a[aria-current]{background:#fff;color:#052517}
+.lang a:hover:not([aria-current]){color:#fff}
+
+@media(max-width:900px){
+ .f-in{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .f-hf{justify-self:center}
+ .f-nav{justify-content:center}
+ .f-base{justify-content:center;text-align:center;flex-direction:column}
+ footer.foot{border-radius:32px 32px 0 0}
+}
+@media(max-width:560px){
+ .f-nav{flex-direction:column;align-items:stretch;width:100%;max-width:300px}
+ .f-nav a{text-align:center}
+ .bar-r{gap:8px}
+}
+
+/* head 26.12: the top bar on phones. The name stays on 1 line, switch and buttons get tighter. */
+.brand{white-space:nowrap;flex:none}
+@media(max-width:560px){
+ .bar{gap:8px}
+ .bar .brand{font-size:18px;gap:6px}.bar .brand img{width:32px;height:auto}
+ .lang{font-size:12px;padding:2px}.lang a{padding:6px 7px}
+ .small .store{padding:5px 11px 6px 9px;gap:6px}.small .store b{font-size:15px}.small .store small{font-size:10px}.small .store svg{width:17px}
+ .back{font-size:13px;padding:6px 11px 7px}
+}
+@media(max-width:380px){
+ .bar{padding-left:10px;padding-right:10px}
+ .bar .brand span{display:none}
+}
+
+/* top bar on the landing page: page content that scrolls under it must not read through (head, 26.12 sanity check) */
+.moved .bar::before{inset:0 0 -44px;opacity:1;background:linear-gradient(var(--edge) 58%,transparent);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+
+/* clock in the corner: display only, not draggable (Chris 26.12) */
+.clock input{pointer-events:none;cursor:default}
+
+/* the clock stays visible while Luna sleeps, only the top bar fades there (Chris 26.12 #388043) */
+.asleep .clock{opacity:1}
+
+/* day story r3 (Chris 26.12 #388090): label that says who a moment is for */
+.who{width:fit-content;margin:0 0 16px;font:800 13px Bricolage;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-radius:99px;padding:5px 14px 6px;border:2px solid var(--ink)}
+.who.kid{background:var(--mint)}.who.you{background:var(--lilac)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.legend .who{margin:0}
+/* every phone has the same shape, whatever the height of its picture (Chris 26.12 #388323) */
+.phone>img:first-child{aspect-ratio:760/1539;object-fit:cover;object-position:top}
+/* 1 piece cut from the app floats at the lower edge of the phone, on the side of the text (Chris 26.12 #388382) */
+.phone img.cut{position:absolute;z-index:2;width:76%;height:auto;bottom:7%;left:-34%;border-radius:20px;border:4px solid var(--ink);box-shadow:7px 9px 0 var(--ink);transform:rotate(-5deg)}
+.flip .phone img.cut{left:auto;right:-34%;transform:rotate(5deg)}
+@media(max-width:1100px){.phone img.cut{width:72%;left:-12%}.flip .phone img.cut{left:auto;right:-12%}}
+@media(max-width:960px){.phone img.cut{left:-3%}.flip .phone img.cut{left:auto;right:-3%}}
+@media(max-width:820px){.phone img.cut{width:72%;left:-15%;bottom:5%}.flip .phone img.cut{left:auto;right:-15%}}
+/* on phones and upright tablets the text scrolls under the clock, so the clock is solid there (head check 26.12 after Chris #388510) */
+@media(max-width:820px){.clock{background:#03231b}}
+/* trust section in 3 boxes of equal size, each with 1 link at its foot (Chris 26.12 #388631, #388690) */
+.trust .tlead{font-size:clamp(19px,1.7vw,23px);line-height:1.45;max-width:720px;margin:-12px 0 34px;font-weight:500}
+.trust .tgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.trust .tg{background:#ffffff14;border:2px solid #ffffff3d;border-radius:28px;padding:26px 26px 24px;display:flex;flex-direction:column}
+.trust .tg h3{font:800 25px/1.15 Bricolage;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;min-height:2.3em}
+.trust .tg ul{display:block;flex:1}
+.trust .tg li{font-size:17px;line-height:1.45;padding:13px 0 15px;border-top:2px solid #ffffff2b}
+.trust .tg .tmore{margin-top:14px;padding-top:16px;border-top:2px solid #ffffff2b;font-weight:700;font-size:17px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.trust .tg .tmore::after{content:" \2192";text-decoration:none;display:inline-block;margin-left:4px}
+@media(max-width:1000px){.trust .tgs{grid-template-columns:1fr;gap:18px;max-width:640px}.trust .tg li,.trust .tg .tmore{font-size:18px}.trust .tg h3{min-height:0}}
