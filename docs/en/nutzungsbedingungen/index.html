@@ -154,7 +154,8 @@
 </footer>
 <script>/* browser UI colour follows the footer at the end of the page (Chris 26.12) */
 (function(){var m=document.querySelector('meta[name="theme-color"]'),f=document.querySelector("footer"),c="";
-function u(){var b=f.getBoundingClientRect().top<innerHeight?"#04140f":"#0b2e1d";if(b!==c){c=b;m.setAttribute("content",b)}}
+function u(){var o=f.getBoundingClientRect().top<innerHeight,b=o?"#04140f":"#0b2e1d";
+if(b!==c){c=b;m.setAttribute("content",b);document.documentElement.style.backgroundColor=o?"#04140f":"#0a1f3a"}}
 addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
 </body>
 </html>
