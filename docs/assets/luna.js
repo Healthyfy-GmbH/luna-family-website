@@ -100,6 +100,7 @@ function layout() {
   const n = perches.find(p => p.sec.id == 'nacht'), hold = n.sec.firstElementChild, sp = n.sp;
   n.x = W / 2; n.stick = sp.offsetTop + sp.offsetHeight; n.w = sp.offsetWidth; n.focus = n.top;
   const c = perches.at(-1), max = root.scrollHeight - H; c.focus = Math.min(c.top + (c.h - H) / 2, max - 4);
+  const ft = document.querySelector('footer'); if (ft) footTop = ft.getBoundingClientRect().top + y0; shown = '';
   size();
 }
 const pose = (p, y) => { let py = p.y - y; if (p.stick) { const rel = clamp(y - p.top, 0, p.h - H); py = p.top + rel - y + p.stick; } return [p.x, py, p.w, p.rot]; };
@@ -108,18 +109,19 @@ const pose = (p, y) => { let py = p.y - y; if (p.stick) { const rel = clamp(y - 
 const sky = $('sky').getContext('2d'), stars = $('stars'), sx = stars.getContext('2d');
 let shown = '';
 function paint(lx, ly) {
-  const key = hour.toFixed(3) + (lx | 0) + ',' + (ly | 0); if (key == shown) return; shown = key;
+  const key = hour.toFixed(3) + (lx | 0) + ',' + (ly | 0) + (scrollY + H > footTop); if (key == shown) return; shown = key;
   const [, a, b, c, d, bub, , gold, night] = S, px = lx / W * 96, py = ly / H * 64, g = sky.createRadialGradient(px, py, 0, px, py, mobile ? 62 : 58);
   g.addColorStop(0, rgb(a)); g.addColorStop(mobile ? .42 : .4, rgb(b)); g.addColorStop(1, rgb(c)); sky.fillStyle = g; sky.fillRect(0, 0, 96, 64);
   const st = root.style; st.setProperty('--bub', rgb(bub)); st.setProperty('--edge', rgb(c)); st.setProperty('--gold', gold.toFixed(3)); st.setProperty('--night', night.toFixed(3));
-  const ec = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); if (ec != edgeC) { edgeC = ec; st.backgroundColor = ec; tc && tc.setAttribute('content', ec); }
+  const ec = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); if (ec != edgeC) { edgeC = ec; tc && tc.setAttribute('content', ec); }
+  const bg = scrollY + H > footTop ? '#04140f' : ec; if (bg != pageC) st.backgroundColor = pageC = bg;
   lns.forEach(e => e.style.opacity = night); $('rg').style.opacity = gold; $('rm').style.opacity = night; $('cheek').style.opacity = .15 + gold * .5;
   const lc = rgb(mixA([212, 210, 255], [157, 164, 245], night)); lids.forEach(e => e.setAttribute('fill', lc));
   const m = Math.round(hour * 60) % 1440; $('clk').textContent = String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   if (document.activeElement != $('t') || manual == null) $('t').value = m < 300 ? m + 1440 : m;
   const isN = night > .5; if (isN !== knob) { knob = isN; root.style.setProperty('--knob', `url("data:image/svg+xml,${encodeURIComponent(isN ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#2f57c4" stroke="#fff" stroke-width="2"/><path d="M19 7A9.500 9.500 0 1 0 25 20 8 8 0 0 1 19 7Z" fill="#fff3c4"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g stroke="#ffd95e" stroke-width="3" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/></g><circle cx="16" cy="16" r="9.500" fill="#ffd95e" stroke="#fff" stroke-width="2"/></svg>')}")`); }
 }
-let knob = null, edgeC = '';
+let knob = null, edgeC = '', pageC = '', footTop = 1e9;
 const tc = document.querySelector('meta[name=theme-color]');
 const R = s => { const x = Math.sin(s * 127.1) * 43758.5; return x - Math.floor(x); };
 const ST = Array.from({ length: 170 }, (_, i) => [R(i), R(i + .3), .6 + R(i + .6) * 1.5, R(i + .9) * 6]), PA = Array.from({ length: 46 }, (_, i) => [R(i + 200), R(i + 300), R(i + 400) * 6, .6 + R(i + 500)]);
@@ -174,13 +176,17 @@ function frame(n) {
   hour = still || Math.abs(want - hour) < .004 ? want : hour + (want - hour) * Math.min(1, real * 7); if (Math.abs(want - hour) < .05 && manual == null) released = false;
   S = at(hour);
   /* she leaves late and lands early, so she is with a scene as long as it is read */
-  const j = smooth(clamp((f - (!mobile ? .36 : a.sec.id == 'verlass' ? .5 : .1)) / .3)), A = pose(a, y), B = pose(b, y), go = still ? +(f >= .5) : j;
-  const p = A.map((v, k) => lerp(v, B[k], go)); if (!still) { const hop = Math.sin(go * Math.PI); p[1] -= hop * H * .1; p[3] += hop * 10 * Math.sign(B[0] - A[0] || 1); }
+  const j = smooth(clamp((f - (!mobile ? .36 : a.sec.id == 'verlass' ? .5 : .1)) / .3)), A = pose(a, y), B = pose(b, y);
+  /* phone: she leaves when her screen is in the upper part of the display and lands when the next one comes in */
+  const fly = mobile && !still && b !== a, ay = a.stick ? a.top + a.h - H + a.stick : a.y, by = b.stick ? b.top + b.stick : b.y, y1 = Math.min(by - H * .82, b.focus), y0 = Math.min(Math.max(a1, ay - H * .42), y1 - 60);
+  const go = fly ? clamp((y - y0) / (y1 - y0)) : still ? +(f >= .5) : j;
+  const p = A.map((v, k) => lerp(v, B[k], go)); if (fly) { const k = Math.sin(go * Math.PI); p[0] += k * (W - 46 - p[0]) * .94; p[2] *= 1 - .6 * k; p[3] += k * 10; }
+  else if (!still) { const hop = Math.sin(go * Math.PI); p[1] -= hop * H * .1; p[3] += hop * 10 * Math.sign(B[0] - A[0] || 1); }
   box = p; const s = p[2] / 619;
   /* in the page, so the browser scrolls her with the scene; on the glass only while the night scene is pinned */
   const pin = !!a.stick && go == 0 && y > a.top && y < a.top + a.h - H, py = pin ? p[1] : Math.round((p[1] + y) * 100) / 100, tf = `translate3d(${p[0]}px,${py}px,0) rotate(${p[3]}deg) scale(${s}) translate(-309.500px,-561px)`;
   if (pin !== pinned) { pinned = pin; L.style.position = pin ? 'fixed' : 'absolute'; } if (tf != lastTf) L.style.transform = lastTf = tf;
-  const fr = go < (mobile ? .04 : .5) ? a.front : go > (mobile ? .96 : .5) && b.front; if (fr !== front) { front = fr; L.classList.toggle('front', fr); L.parentNode.classList.toggle('front', fr); }
+  const fr = fly && !a.stick && go > .04 && go < .96 ? true : go < (mobile ? .04 : .5) ? a.front : go > (mobile ? .96 : .5) && b.front; if (fr !== front) { front = fr; L.classList.toggle('front', fr); L.parentNode.classList.toggle('front', fr); }
   const sleepSec = a.stick ? clamp((y - a.top) / ((a.h - H) * .6)) : a.sec.id == 'verlass' ? 1 - smooth(clamp((f - .35) / .3)) : 0, sleepy = hour % 24 > 20 || hour % 24 < 5 ? (a.stick && f > 0 ? 1 : sleepSec) : 0;
   root.classList.toggle('asleep', !!a.stick && f < .25 && sleepSec > .5); root.classList.toggle('moved', y > H * .5);
   /* sun and moon keep their place beside her, a little slower than she moves */
