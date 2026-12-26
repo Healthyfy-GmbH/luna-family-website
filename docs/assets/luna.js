@@ -39,7 +39,8 @@ $('drift').innerHTML = DR.map(() => '<div class="leaf" data-leaf="side"></div>')
 /* leaves in 3 lights */
 all('[data-leaf]').forEach(e => e.innerHTML = ['', '-gold', '-night'].map((k, i) => `<img class="${['', 'g', 'n'][i]}" src="${BASE}img/${e.dataset.leaf}${k}.svg" alt="">`).join(''));
 
-/* the figure of the day scene, unchanged */
+/* the figure of the day scene; she lives in a layer as tall as the page, which keeps her from widening it */
+{ const lw = document.createElement('div'); lw.id = 'lw'; $('luna').before(lw); lw.append($('luna')); }
 const E = [[155, 285, 57, 44, 13, -12], [355, 248, 67, 47.5, 20, -16]], im = (f, a = '') => `<image href="${BASE}img/${f}.webp" ${a} width="619" height="561"/>`;
 $('luna').innerHTML = `<svg viewBox="0 0 619 561" aria-hidden="true"><defs><clipPath id="e0"><circle cx="155" cy="285" r="57"/></clipPath><clipPath id="e1"><circle cx="355" cy="248" r="67"/></clipPath></defs><g id="body">
 <g id="hair"><image href="${BASE}img/hair.webp" x="180" width="200" height="110"/><image class="ln" href="${BASE}img/hair-night.webp" x="180" width="200" height="110"/></g>
@@ -111,13 +112,15 @@ function paint(lx, ly) {
   const [, a, b, c, d, bub, , gold, night] = S, px = lx / W * 96, py = ly / H * 64, g = sky.createRadialGradient(px, py, 0, px, py, mobile ? 62 : 58);
   g.addColorStop(0, rgb(a)); g.addColorStop(mobile ? .42 : .4, rgb(b)); g.addColorStop(1, rgb(c)); sky.fillStyle = g; sky.fillRect(0, 0, 96, 64);
   const st = root.style; st.setProperty('--bub', rgb(bub)); st.setProperty('--edge', rgb(c)); st.setProperty('--gold', gold.toFixed(3)); st.setProperty('--night', night.toFixed(3));
+  const ec = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); if (ec != edgeC) { edgeC = ec; st.backgroundColor = ec; tc && tc.setAttribute('content', ec); }
   lns.forEach(e => e.style.opacity = night); $('rg').style.opacity = gold; $('rm').style.opacity = night; $('cheek').style.opacity = .15 + gold * .5;
   const lc = rgb(mixA([212, 210, 255], [157, 164, 245], night)); lids.forEach(e => e.setAttribute('fill', lc));
   const m = Math.round(hour * 60) % 1440; $('clk').textContent = String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   if (document.activeElement != $('t') || manual == null) $('t').value = m < 300 ? m + 1440 : m;
   const isN = night > .5; if (isN !== knob) { knob = isN; root.style.setProperty('--knob', `url("data:image/svg+xml,${encodeURIComponent(isN ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#2f57c4" stroke="#fff" stroke-width="2"/><path d="M19 7A9.500 9.500 0 1 0 25 20 8 8 0 0 1 19 7Z" fill="#fff3c4"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g stroke="#ffd95e" stroke-width="3" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/></g><circle cx="16" cy="16" r="9.500" fill="#ffd95e" stroke="#fff" stroke-width="2"/></svg>')}")`); }
 }
-let knob = null;
+let knob = null, edgeC = '';
+const tc = document.querySelector('meta[name=theme-color]');
 const R = s => { const x = Math.sin(s * 127.1) * 43758.5; return x - Math.floor(x); };
 const ST = Array.from({ length: 170 }, (_, i) => [R(i), R(i + .3), .6 + R(i + .6) * 1.5, R(i + .9) * 6]), PA = Array.from({ length: 46 }, (_, i) => [R(i + 200), R(i + 300), R(i + 400) * 6, .6 + R(i + 500)]);
 const spr = c => { const k = document.createElement('canvas'); k.width = k.height = 48; const x = k.getContext('2d'), g = x.createRadialGradient(24, 24, 1, 24, 24, 24); g.addColorStop(0, '#fff'); g.addColorStop(.16, c); g.addColorStop(.3, c + '77'); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 48, 48); return k; }, sG = spr('#ffe27a'), sM = spr('#b9f56a');
@@ -157,7 +160,7 @@ function luna(t, dt, sleepy) {
 }
 
 /* 1 frame: where is the visitor, what time is it, where does she sit */
-let last = 0, front = null, greet = '';
+let last = 0, front = null, greet = '', pinned = null, lastTf = '';
 function frame(n) {
   const t = n / 1000, real = Math.min(.4, t - last || .016), dt = Math.min(.05, real); last = t; const y = scrollY, N = perches.length;
   let i = 0; while (i < N - 1 && y >= perches[i + 1].focus) i++;
@@ -173,8 +176,11 @@ function frame(n) {
   /* she leaves late and lands early, so she is with a scene as long as it is read */
   const j = smooth(clamp((f - (!mobile ? .36 : a.sec.id == 'verlass' ? .5 : .1)) / .3)), A = pose(a, y), B = pose(b, y), go = still ? +(f >= .5) : j;
   const p = A.map((v, k) => lerp(v, B[k], go)); if (!still) { const hop = Math.sin(go * Math.PI); p[1] -= hop * H * .1; p[3] += hop * 10 * Math.sign(B[0] - A[0] || 1); }
-  box = p; const s = p[2] / 619; L.style.transform = `translate3d(${p[0]}px,${p[1]}px,0) rotate(${p[3]}deg) scale(${s}) translate(-309.500px,-561px)`;
-  const fr = go < (mobile ? .04 : .5) ? a.front : go > (mobile ? .96 : .5) && b.front; if (fr !== front) { front = fr; L.classList.toggle('front', fr); }
+  box = p; const s = p[2] / 619;
+  /* in the page, so the browser scrolls her with the scene; on the glass only while the night scene is pinned */
+  const pin = !!a.stick && go == 0 && y > a.top && y < a.top + a.h - H, py = pin ? p[1] : Math.round((p[1] + y) * 100) / 100, tf = `translate3d(${p[0]}px,${py}px,0) rotate(${p[3]}deg) scale(${s}) translate(-309.500px,-561px)`;
+  if (pin !== pinned) { pinned = pin; L.style.position = pin ? 'fixed' : 'absolute'; } if (tf != lastTf) L.style.transform = lastTf = tf;
+  const fr = go < (mobile ? .04 : .5) ? a.front : go > (mobile ? .96 : .5) && b.front; if (fr !== front) { front = fr; L.classList.toggle('front', fr); L.parentNode.classList.toggle('front', fr); }
   const sleepSec = a.stick ? clamp((y - a.top) / ((a.h - H) * .6)) : a.sec.id == 'verlass' ? 1 - smooth(clamp((f - .35) / .3)) : 0, sleepy = hour % 24 > 20 || hour % 24 < 5 ? (a.stick && f > 0 ? 1 : sleepSec) : 0;
   root.classList.toggle('asleep', !!a.stick && f < .25 && sleepSec > .5); root.classList.toggle('moved', y > H * .5);
   /* sun and moon keep their place beside her, a little slower than she moves */

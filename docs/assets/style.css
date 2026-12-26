@@ -31,8 +31,8 @@ a{color:inherit}
 .bl{left:-1vw}.br{right:-1vw}
 
 /* Luna */
-#luna{position:fixed;left:0;top:0;width:619px;height:561px;padding:0;border:0;background:none;cursor:pointer;z-index:-1;transform-origin:0 0;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#luna.front{z-index:3}
+#luna{position:absolute;left:0;top:0;width:619px;height:561px;padding:0;border:0;background:none;cursor:pointer;z-index:-1;transform-origin:0 0;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{position:relative}#lw{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:-1}#lw.front{z-index:3}#luna{pointer-events:auto}
 #luna svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
 #luna:focus-visible{border-radius:50%;outline-width:14px}
 .z{position:absolute;left:92%;top:4%;font:800 90px Bricolage;color:#dfe8ff;opacity:0}
