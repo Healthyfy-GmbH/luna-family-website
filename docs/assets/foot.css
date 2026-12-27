@@ -83,3 +83,6 @@ footer.foot{position:relative;z-index:4;display:block;background:#04140f;color:#
 .trust .tg .tmore{margin-top:14px;padding-top:16px;border-top:2px solid #ffffff2b;font-weight:700;font-size:17px;color:inherit;text-decoration:underline;text-underline-offset:4px}
 .trust .tg .tmore::after{content:" \2192";text-decoration:none;display:inline-block;margin-left:4px}
 @media(max-width:1000px){.trust .tgs{grid-template-columns:1fr;gap:18px;max-width:640px}.trust .tg li,.trust .tg .tmore{font-size:18px}.trust .tg h3{min-height:0}}
+
+/* the clock belongs to the day with Luna, so it only shows once the first scene begins (Chris 27.12) */
+html:not(.day) .clock{opacity:0;pointer-events:none}

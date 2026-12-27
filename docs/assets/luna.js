@@ -78,10 +78,8 @@ let startH = forced ? +forced[1] + forced[2] / 60 : now.getHours() + now.getMinu
 const perches = all('[data-perch]').map(sec => { const sp = sec.querySelector('[data-spot]') || sec; return { sec, sp, phone: sp.classList.contains('phone'), front: 'front' in sp.dataset, base: +sec.dataset.time || 0 }; });
 let hour, S, W = 1, H = 1, mobile = false, light = { x: 0, y: 0, w: 300 };
 function times() { /* unwrapped hours, always rising */
-  const s = startH < 4.5 ? startH + 24 : startH;           /* 01:00 counts as the end of the night */
-  const lift = s > 4.4 && s <= 10 ? 0 : 24;                /* morning still ahead today, or tomorrow */
-  perches.forEach((p, i) => p.t = i ? p.base + lift : s);
-  if (!lift) perches[1].t = Math.max(perches[1].t, s);
+  /* the hero keeps the live time of the visitor, the day with Luna always starts in the morning with the first scene (Chris 27.12) */
+  perches.forEach((p, i) => p.t = i ? p.base : startH);
 }
 function layout() {
   W = innerWidth; H = innerHeight; mobile = W <= 820;
@@ -109,7 +107,7 @@ const pose = (p, y) => { let py = p.y - y; if (p.stick) { const rel = clamp(y - 
 const sky = $('sky').getContext('2d'), stars = $('stars'), sx = stars.getContext('2d');
 let shown = '';
 function paint(lx, ly) {
-  const key = hour.toFixed(3) + (lx | 0) + ',' + (ly | 0) + (scrollY + H > footTop); if (key == shown) return; shown = key;
+  const key = hour.toFixed(3) + blend.toFixed(3) + (lx | 0) + ',' + (ly | 0) + (scrollY + H > footTop); if (key == shown) return; shown = key;
   const [, a, b, c, d, bub, , gold, night] = S, px = lx / W * 96, py = ly / H * 64, g = sky.createRadialGradient(px, py, 0, px, py, mobile ? 62 : 58);
   g.addColorStop(0, rgb(a)); g.addColorStop(mobile ? .42 : .4, rgb(b)); g.addColorStop(1, rgb(c)); sky.fillStyle = g; sky.fillRect(0, 0, 96, 64);
   const st = root.style; st.setProperty('--bub', rgb(bub)); st.setProperty('--edge', rgb(c)); st.setProperty('--gold', gold.toFixed(3)); st.setProperty('--night', night.toFixed(3));
@@ -172,12 +170,16 @@ function frame(n) {
   const a = perches[i], b = perches[Math.min(N - 1, i + 1)], a1 = a.stick ? a.top + a.h - H : a.focus, f = b === a ? 0 : clamp((y - a1) / Math.max(1, b.focus - a1));
   if (manual != null && Math.abs(y - manualY) > H * .3) manual = null;
   /* a part has its own time of day before its first line is read */
-  let story = perches[0].t; for (let k = 1; k < N; k++) { const q = clamp((y - perches[k].top + H * .95) / (H * .7)); story += (perches[k].t - perches[k - 1].t) * (still ? +(q > .5) : smooth(q)); }
-  let want = manual ?? story;
+  const q1 = clamp((y - perches[1].top + H * .95) / (H * .7)), in1 = still ? +(q1 > .5) : smooth(q1), day = in1 >= .5;
+  let story = perches[1].t; for (let k = 2; k < N; k++) { const q = clamp((y - perches[k].top + H * .95) / (H * .7)); story += (perches[k].t - perches[k - 1].t) * (still ? +(q > .5) : smooth(q)); }
+  let want = manual ?? (day ? story : perches[0].t);
   if (hour == null) hour = want;
+  /* no race through the hours between the hero and the first scene: the clock steps, the light blends */
+  if (day !== wasDay) { wasDay = day; root.classList.toggle('day', day); if (manual == null) hour = want; }
   while (want - hour > 12 && (manual != null || released)) hour += 24; while (hour - want > 12) hour -= 24;
   hour = still || Math.abs(want - hour) < .004 ? want : hour + (want - hour) * Math.min(1, real * 7); if (Math.abs(want - hour) < .05 && manual == null) released = false;
-  S = at(hour);
+  S = at(hour); blend = manual == null && in1 > 0 && in1 < 1 ? in1 : -1;
+  if (blend >= 0) { const s0 = at(perches[0].t), s1 = at(story); S = s0.map((v, j) => Array.isArray(v) ? mixA(v, s1[j], in1) : lerp(v, s1[j], in1)); }
   /* she leaves late and lands early, so she is with a scene as long as it is read */
   const j = smooth(clamp((f - (!mobile ? .36 : a.sec.id == 'verlass' ? .5 : .1)) / .3)), A = pose(a, y), B = pose(b, y);
   /* phone: she leaves when her screen is in the upper part of the display and lands when the next one comes in */
@@ -212,7 +214,7 @@ function frame(n) {
 }
 const [tl, tr, bl, br] = ['.tl', '.tr', '.bl', '.br'].map(s => document.querySelector(s));
 const dr = all('#drift .leaf');
-let released = false;
+let released = false, wasDay = null, blend = -1;
 
 /* hands on */
 const laugh = () => { idle = 0; awake = 3; giggle = 1; talk = 1.1; };
