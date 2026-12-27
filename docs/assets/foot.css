@@ -86,3 +86,6 @@ footer.foot{position:relative;z-index:4;display:block;background:#04140f;color:#
 
 /* the clock belongs to the day with Luna, so it only shows once the first scene begins (Chris 27.12) */
 html:not(.day) .clock{opacity:0;pointer-events:none}
+
+/* a sliver of the scene must not show under the footer on phones, the footer colour reaches a few pixels further down (Chris 27.12) */
+footer.foot{box-shadow:0 8px 0 #04140f}
