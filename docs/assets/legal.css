@@ -66,3 +66,9 @@ h1{margin:0;font:800 clamp(19px,5.3vw,56px)/1 Bricolage,Poppins,sans-serif;lette
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{body{background:#fff;color:#000}.canopy,.bar,.foot,.peek,.toc{display:none}.sheet{border:0;box-shadow:none;padding:0}.l-top{padding:0 0 20px;text-align:left}h1{font-size:28pt;text-shadow:none}.meta{background:none;color:#333;padding:0}.kick{color:#333}}
+
+/* the top bar stays in place while scrolling, like on the landing page (Chris 27.12); the band behind it comes from foot.css once the page has moved */
+html{scroll-padding-top:96px}
+.legal{--edge:#0a2036}
+.legal .bar{position:sticky;top:0;z-index:6}
+.legal .bar::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;opacity:0;transition:opacity .4s;pointer-events:none}

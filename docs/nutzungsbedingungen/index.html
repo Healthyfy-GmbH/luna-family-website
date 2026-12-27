@@ -7,7 +7,7 @@
 <meta name="description" content="Allgemeine Nutzungsbedingungen für die Nutzung der Luna Family App.">
 <meta name="theme-color" content="#0b2e1d">
 <link rel="icon" href="../assets/img/luna-icon.webp" type="image/webp">
-<link rel="stylesheet" href="../assets/legal.css">
+<link rel="stylesheet" href="../assets/legal.css?v=r17">
 <link rel="stylesheet" href="../assets/foot.css?v=r15">
 </head>
 <body class="legal">
@@ -151,7 +151,7 @@
 </footer>
 <script>/* browser UI colour follows the footer at the end of the page (Chris 26.12) */
 (function(){var m=document.querySelector('meta[name="theme-color"]'),f=document.querySelector("footer"),c="";
-function u(){var o=f.getBoundingClientRect().top<innerHeight,b=o?"#04140f":"#0b2e1d";
+function u(){document.documentElement.classList.toggle("moved",scrollY>40);var o=f.getBoundingClientRect().top<innerHeight,b=o?"#04140f":"#0b2e1d";
 if(b!==c){c=b;m.setAttribute("content",b);document.documentElement.style.backgroundColor=o?"#04140f":"#0a1f3a"}}
 addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
 </body>
