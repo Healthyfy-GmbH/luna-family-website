@@ -4,7 +4,7 @@
 @font-face{font-family:Bricolage;font-weight:400 800;src:url(fonts/BricolageGrotesque-400800.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--ink:#052517;--lilac:#a99bff;--mint:#44db9a;--edge:#0b2e1d;--bub:#036b3b;--gold:0;--night:0;--open:0}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{background:#0b2e1d;scroll-behavior:smooth}
+html{background:#04140f;scroll-behavior:smooth}
 body{color:#fff;font:500 20px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Bricolage,Poppins,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
 ul{list-style:none;padding:0}
